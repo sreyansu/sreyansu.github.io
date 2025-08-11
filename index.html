@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Static Site</title>
+    <meta name="description" content="A clean, modern static webpage." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="logo" href="#">MySite</a>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <a href="#contact" class="btn btn-sm">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <h1>Build. Ship. Shine.</h1>
+          <p class="lead">A lightweight starter template for a beautiful static site. Fast, responsive, and easy to deploy on GitHub Pages.</p>
+          <div class="cta">
+            <button id="cta-btn" class="btn">Click Me</button>
+            <span id="cta-msg" class="msg" aria-live="polite"></span>
+          </div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,64L60,58.7C120,53,240,43,360,64C480,85,600,139,720,149.3C840,160,960,128,1080,117.3C1200,107,1320,117,1380,122.7L1440,128L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z" fill="currentColor" opacity="0.08"></path>
+        </svg>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container grid">
+          <div class="card">
+            <h3>Modern</h3>
+            <p>Clean typography, subtle shadows, and a focus on content.</p>
+          </div>
+          <div class="card">
+            <h3>Responsive</h3>
+            <p>Looks great on phones, tablets, and desktops without extra work.</p>
+          </div>
+          <div class="card">
+            <h3>Fast</h3>
+            <p>No frameworks required. Just HTML, CSS, and a pinch of JS.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section alt">
+        <div class="container split">
+          <div>
+            <h2>About This Template</h2>
+            <p>This starter gives you a solid base to customize and publish quickly. Add sections, tweak styles, and deploy to GitHub Pages in minutes.</p>
+            <ul>
+              <li>Semantic HTML</li>
+              <li>Accessible contrast and focus styles</li>
+              <li>Small, readable CSS</li>
+            </ul>
+          </div>
+          <div class="illustration" aria-hidden="true">
+            <div class="blob"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <h2>Contact</h2>
+          <form id="contact-form" class="form" novalidate>
+            <div class="row">
+              <label>
+                <span>Name</span>
+                <input type="text" name="name" required placeholder="Jane Doe" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" required placeholder="jane@example.com" />
+              </label>
+            </div>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="4" required placeholder="How can we help?"></textarea>
+            </label>
+            <button class="btn" type="submit">Send</button>
+            <p id="form-status" class="msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> MySite. All rights reserved.</small>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

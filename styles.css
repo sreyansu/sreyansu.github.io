@@ -1,0 +1,134 @@
+/* Base Styles */
+:root {
+  --bg: #0f172a;          /* slate-900 */
+  --panel: #0b1226;       /* deeper slate */
+  --text: #e2e8f0;        /* slate-200 */
+  --muted: #94a3b8;       /* slate-400 */
+  --accent: #6366f1;      /* indigo-500 */
+  --accent-2: #22d3ee;    /* cyan-400 */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(99, 102, 241, 0.15), transparent),
+              radial-gradient(800px 400px at 90% 10%, rgba(34, 211, 238, 0.1), transparent),
+              var(--bg);
+  line-height: 1.6;
+}
+
+a { color: var(--text); text-decoration: none; opacity: 0.9; }
+a:hover { opacity: 1; }
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+}
+.logo { font-weight: 700; letter-spacing: 0.5px; }
+nav a { margin-left: 18px; font-weight: 600; color: var(--muted); }
+nav a.btn { margin-left: 24px; }
+
+/* Buttons */
+.btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0b1020;
+  font-weight: 700;
+  padding: 10px 16px;
+  border: 0; border-radius: 10px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-sm { padding: 8px 12px; font-size: 0.9rem; }
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 96px 0 48px;
+}
+.hero-inner { text-align: center; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 760px; margin: 0.5rem auto 1.5rem; }
+.cta { display: inline-flex; align-items: center; gap: 12px; }
+.msg { color: var(--accent-2); font-weight: 600; min-height: 1.2rem; }
+
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; color: #fff; }
+
+/* Sections */
+.section { padding: 64px 0; }
+.section.alt { background: linear-gradient(180deg, rgba(99, 102, 241, 0.06), rgba(34, 211, 238, 0.04)); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.card {
+  background: rgba(11, 18, 38, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px; align-items: center;
+}
+.illustration { position: relative; min-height: 240px; }
+.blob {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.6), transparent 60%),
+              radial-gradient(circle at 70% 80%, rgba(34, 211, 238, 0.6), transparent 55%);
+  filter: blur(30px);
+  border-radius: 24px;
+}
+
+/* Form */
+.form { max-width: 760px; margin: 0 auto; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form label { display: grid; gap: 8px; margin-bottom: 14px; color: var(--muted); }
+.form input, .form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text);
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  outline: none;
+}
+.form input:focus, .form textarea:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15); }
+
+/* Footer */
+.site-footer { padding: 40px 0; border-top: 1px solid rgba(148, 163, 184, 0.12); background: rgba(2, 6, 23, 0.35); }
+.site-footer small { color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  nav a { margin-left: 14px; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 12px 0; }
+  .hero { padding: 80px 0 36px; }
+  .form .row { grid-template-columns: 1fr; }
+}
